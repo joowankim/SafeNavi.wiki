@@ -33,46 +33,47 @@ _static final String_ | **TAG** = "DeviceListActivity"
 # Member Function Documentation
 > ## `doDiscovery()`
 >> ###### `private` void hi.world.hello.myapplication.DeviceListActivity.doDiscovery	(		)	
-> Start device discover with the BluetoothAdapter.
-> 1. Indicate scanning in the title
-> 1. Turn on sub-title for new devices
-> 1. If we're already discovering, stop it
-> 1. Request discover from BluetoothAdapter
+> * Start device discover with the BluetoothAdapter.
+>   1. Indicate scanning in the title
+>   1. Turn on sub-title for new devices
+>   1. If we're already discovering, stop it
+>   1. Request discover from BluetoothAdapter
 
 > ## `onCreate()`
 >> `protected` void hi.world.hello.myapplication.DeviceListActivity.onCreate	(	Bundle 	savedInstanceState	)	
-> show device list that can be connected
-> 1. setup the window
-> 1. set result CANCELED in case the user backs out
-> 1. initialize the button to perform device discovery
-> 1. initialize array adapter. One for already paired devices and
-> 1. one for newly discovered devices
-> 1. find and set up the ListView for paired devices
-> 1. register for broadcasts when a device is discovered
-> 1. register for broadcasts when discovery has finished
-> 1. get the local bluetooth adapter
-> 1. get a set of currently paired devices, add each one to the array adapter
+> * show device list that can be connected
+>   1. setup the window
+>   1. set result CANCELED in case the user backs out
+>   1. initialize the button to perform device discovery
+>   1. initialize array adapter. One for already paired devices and
+>   1. one for newly discovered devices
+>   1. find and set up the ListView for paired devices
+>   1. register for broadcasts when a device is discovered
+>   1. register for broadcasts when discovery has finished
+>   1. get the local bluetooth adapter
+>   1. get a set of currently paired devices, add each one to the array adapter
 
 > ## `onDestroy()`
 >> `protected` void hi.world.hello.myapplication.DeviceListActivity.onDestroy	(		)	
-> destroy BluetoothAdapter
+> * destroy BluetoothAdapter
 
 # Member Data Documentation
 > ### EXTRA_DEVICE_ADDRESS
 > ###### `static` String hi.world.hello.myapplication.DeviceListActivity.EXTRA_DEVICE_ADDRESS = "device_address"
-> Return Intent extra
+> * __Return__
+>   - Intent extra
 
 > ### mBtAdapter
 > ###### `private` BluetoothAdapter hi.world.hello.myapplication.DeviceListActivity.mBtAdapter
-> Member fields
+> * Member fields
 
 > ### mDeviceClickListener
 > ###### `private` AdapterView.OnItemClickListener hi.world.hello.myapplication.DeviceListActivity.mDeviceClickListener
-> The on-click listener for all devices in the ListViews.
-> 1. Cancel discovery because it's costly and we're about to connect
-> 1. Get the device MAC address, which is the last 17 chars in the View
-> 1. Create the result Intent and include the MAC address
-> 1. Set result and finish this Activity
+> * The on-click listener for all devices in the ListViews.
+>   1. Cancel discovery because it's costly and we're about to connect
+>   1. Get the device MAC address, which is the last 17 chars in the View
+>   1. Create the result Intent and include the MAC address
+>   1. Set result and finish this Activity
 > > Initial value:
 ```
 = new AdapterView.OnItemClickListener() {
@@ -94,16 +95,16 @@ _static final String_ | **TAG** = "DeviceListActivity"
 
 > ### mNewDevicesArrayAdapter
 > ###### `private` ArrayAdapter<String> hi.world.hello.myapplication.DeviceListActivity.mNewDevicesArrayAdapter
-> Newly discovered devices
+> * Newly discovered devices
 
 > ### mReceiver
 > ###### `private` final BroadcastReceiver hi.world.hello.myapplication.DeviceListActivity.mReceiver
-> The BroadcastReceiver that listens for discovered devices and changes the title when discovery is finished.
-> 1. When discovery finds a device
-> 1. Get the BluetoothDevice object from the Intent
-> 1. If it's already paired, skip it, because it's been listed already
-> 1. When discovery is finished, change the Activity title
->>Initial value:
+> * The BroadcastReceiver that listens for discovered devices and changes the title when discovery is finished.
+>   1. When discovery finds a device
+>   1. Get the BluetoothDevice object from the Intent
+>   1. If it's already paired, skip it, because it's been listed already
+>   1. When discovery is finished, change the Activity title
+>> * Initial value:
 ```
 = new BroadcastReceiver() {
         @Override
@@ -132,4 +133,4 @@ _static final String_ | **TAG** = "DeviceListActivity"
 
 > ### TAG
 > ###### `static` `private` final String hi.world.hello.myapplication.DeviceListActivity.TAG = "DeviceListActivity"
-> Tag for Log
+> * Tag for Log

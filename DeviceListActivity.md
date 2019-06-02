@@ -40,7 +40,7 @@ _static final String_ | **TAG** = "DeviceListActivity"
 >   1. Request discover from BluetoothAdapter
 
 > ## `onCreate()`
->> `protected` void hi.world.hello.myapplication.DeviceListActivity.onCreate	(	Bundle 	savedInstanceState	)	
+>> ###### `protected` void hi.world.hello.myapplication.DeviceListActivity.onCreate	(	Bundle 	savedInstanceState	)	
 > * show device list that can be connected
 >   1. setup the window
 >   1. set result CANCELED in case the user backs out
@@ -54,7 +54,7 @@ _static final String_ | **TAG** = "DeviceListActivity"
 >   1. get a set of currently paired devices, add each one to the array adapter
 
 > ## `onDestroy()`
->> `protected` void hi.world.hello.myapplication.DeviceListActivity.onDestroy	(		)	
+>> ###### `protected` void hi.world.hello.myapplication.DeviceListActivity.onDestroy	(		)	
 > * destroy BluetoothAdapter
 
 # Member Data Documentation

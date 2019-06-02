@@ -56,3 +56,127 @@ MessageHandler 	msgService
 > * __Parameters__
 >   - context	context
 >   - msgService	message handler service
+
+# Member Function Documentation
+> ## getLatitude()
+>> ###### double hi.world.hello.myapplication.GpsService.getLatitude	(		)	
+> * get latitude value
+> * __Returns__
+>    - latitude
+
+> ## getLocation()
+>> ###### Location hi.world.hello.myapplication.GpsService.getLocation	(		)	
+> * get current location
+>   1. getting GPS information
+>   1. getting current network state value
+>   1. get location values from network information
+> * __Returns__
+>    - current location
+
+> ## getLongitude()
+> ###### double hi.world.hello.myapplication.GpsService.getLongitude	(		)	
+> * get longitude value
+> * __Returns__
+>    - longitude
+
+> ## isGetLocation()
+>> ###### boolean hi.world.hello.myapplication.GpsService.isGetLocation	(		)	
+> * check GPS service or wifi is ON/OFF
+> * __Returns__
+>    - current location
+
+> ## onBind()
+>> ###### IBinder hi.world.hello.myapplication.GpsService.onBind	(	Intent 	intent	)
+
+> ## onLocationChanged()
+>> ###### void hi.world.hello.myapplication.GpsService.onLocationChanged	(	Location 	location	)	
+> * check the current location is changed and change current location information sending the location information to Bluetooth glasses
+
+> ## onProviderDisabled()
+>> ###### void hi.world.hello.myapplication.GpsService.onProviderDisabled	(	String 	provider	)
+
+> ## onProviderEnabled()
+> ###### void hi.world.hello.myapplication.GpsService.onProviderEnabled	(	String 	provider	)	
+
+> ## onStatusChanged()
+>> ###### void hi.world.hello.myapplication.GpsService.onStatusChanged	(	String 	provider,
+int 	status,
+Bundle 	extras 
+)	
+
+> ## sendBroadcast()
+>> ###### `private` void hi.world.hello.myapplication.GpsService.sendBroadcast	(	double 	la,
+double 	lo 
+)		
+> * broadcast current location
+> * __Parameters__
+>   - la	latitude
+>   - lo	longitude
+
+> ## setDest()
+>> ###### synchronized void hi.world.hello.myapplication.GpsService.setDest	(	TMapPoint 	src,
+TMapPoint 	des 
+)		
+> * set destination from current location in roadGuide obejct
+> * __Parameters__
+>   - src	current location
+>   - des	destination location
+
+> ## showSettingAlert()
+>> ###### void hi.world.hello.myapplication.GpsService.showSettingAlert	(		)	
+> * show alert window
+>   - showing alert window alerting current GPS state
+>   - move to setting window for GPS setting
+
+> ## stopUsingGPS()
+>> ###### void hi.world.hello.myapplication.GpsService.stopUsingGPS	(		)	
+> * stop GPS service
+
+> ## updateGuide()
+>> ###### String hi.world.hello.myapplication.GpsService.updateGuide	(	TMapPoint 	dest	)	
+> * sending message that has information of turn types on the current location to Bluetooth glasses
+> * __Parameters__
+>   - dest	destinatio location information
+> * __Returns__
+>   - msg sent message
+
+# Member Data Documentation
+> ### end
+> ###### `private` TMapPoint hi.world.hello.myapplication.GpsService.end = null
+> * target location
+
+> ### locationManager
+> ###### `protected` LocationManager hi.world.hello.myapplication.GpsService.locationManager
+> * location manager
+
+> ### mContext
+> ###### `private` Context hi.world.hello.myapplication.GpsService.mContext = null
+> * context
+
+> ### MIN_DISTANCE_CHANGE_FOR_UPDATES
+> ###### `static` `private` final long hi.world.hello.myapplication.GpsService.MIN_DISTANCE_CHANGE_FOR_UPDATES = 10
+> * minimum distance for updating GPS information : 10m
+
+> ### MIN_TIME_BW_UPDATES
+> ###### `static` `private` final long hi.world.hello.myapplication.GpsService.MIN_TIME_BW_UPDATES = 1000 * 1
+> * minimum time for updating GPS information : 1 second
+
+> ### mMessageHandler
+> ###### `private` MessageHandler hi.world.hello.myapplication.GpsService.mMessageHandler = null
+> * whenever changing location, trying bluetooth communication
+
+> ### myLocation
+> ###### `private` TMapPoint hi.world.hello.myapplication.GpsService.myLocation = null
+> * current location
+
+> ### roadGuide
+> ###### `private` RoadGuide hi.world.hello.myapplication.GpsService.roadGuide = null
+> * roadGuide object
+
+> ### TAG
+> ###### `static` `private` final String hi.world.hello.myapplication.GpsService.TAG = "GPS_TEST"
+> * debugging
+
+> ### tMapData
+> ###### `private` TMapData hi.world.hello.myapplication.GpsService.tMapData = new TMapData()
+> * TMap API data

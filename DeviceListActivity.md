@@ -33,10 +33,32 @@ _static final String_ | **TAG** = "DeviceListActivity"
 # Member Function Documentation
 > ## `doDiscovery()`
 >> ###### `private` void hi.world.hello.myapplication.DeviceListActivity.doDiscovery	(		)	
-private
-Start device discover with the BluetoothAdapter.
+> Start device discover with the BluetoothAdapter.
+> 1. Indicate scanning in the title
+> 1. Turn on sub-title for new devices
+> 1. If we're already discovering, stop it
+> 1. Request discover from BluetoothAdapter
 
-Indicate scanning in the title
-Turn on sub-title for new devices
-If we're already discovering, stop it
-Request discover from BluetoothAdapter
+> ## `onCreate()`
+>> `protected` void hi.world.hello.myapplication.DeviceListActivity.onCreate	(	Bundle 	savedInstanceState	)	
+> show device list that can be connected
+> 1. setup the window
+> 1. set result CANCELED in case the user backs out
+> 1. initialize the button to perform device discovery
+> 1. initialize array adapter. One for already paired devices and
+> 1. one for newly discovered devices
+> 1. find and set up the ListView for paired devices
+> 1. register for broadcasts when a device is discovered
+> 1. register for broadcasts when discovery has finished
+> 1. get the local bluetooth adapter
+> 1. get a set of currently paired devices, add each one to the array adapter
+
+> ## `onDestroy()`
+>> `protected` void hi.world.hello.myapplication.DeviceListActivity.onDestroy	(		)	
+> destroy BluetoothAdapter
+
+# Member Data Documentation
+EXTRA_DEVICE_ADDRESS
+String hi.world.hello.myapplication.DeviceListActivity.EXTRA_DEVICE_ADDRESS = "device_address"
+static
+Return Intent extra

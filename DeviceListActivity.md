@@ -1,9 +1,9 @@
 # Static Public Attributes
 **type** | **attribute**
 ---|---
-`static String` | **EXTRA_DEVICE_ADDRESS** = "device_address"
+_static String_ | **EXTRA_DEVICE_ADDRESS** = "device_address"
 
 # Protected Member Functions
 **type** | **function**
 ---|---
-void
+_void_ | **onCreate (Bundle savedInstanceState)

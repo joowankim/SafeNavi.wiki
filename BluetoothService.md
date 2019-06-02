@@ -1,6 +1,1 @@
-# Methods
-name:
-parameters:
-return:
-usage:
-example:
+![](https://github.com/kjw217/SafeNavi/blob/master/bluetoothService.png)

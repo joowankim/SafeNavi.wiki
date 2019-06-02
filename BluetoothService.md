@@ -96,59 +96,59 @@ _void_ | `write (byte[] out)` | writing values (sending part)
 # Member Data Documentation
 > ### btAdapter 
 > ###### `private` BluetoothAdapter hi.world.hello.myapplication.BluetoothService.btAdapter
-> bluetooth adapter
+> * bluetooth adapter
 
 > ### mActivity
 > ###### `private` Activity hi.world.hello.myapplication.BluetoothService.mActivity
-> context
+> * context
 
 > ### mConnectedThread
 > ###### `private` ConnectedThread hi.world.hello.myapplication.BluetoothService.mConnectedThread
-> check the state of connection
+> * check the state of connection
 
 > ### mConnectThread
 > ###### `private` ConnectThread hi.world.hello.myapplication.BluetoothService.mConnectThread
-> connection thread
+> * connection thread
 
 > ### mHandler
 > ###### `private` Handler hi.world.hello.myapplication.BluetoothService.mHandler
 private
-> message handler
+> * message handler
 
 > ### mState
 > ###### `private` int hi.world.hello.myapplication.BluetoothService.mState
-> represent current state
+> * represent current state
 
 > ### MY_UUID
 > ###### `static` `private` final UUID hi.world.hello.myapplication.BluetoothService.MY_UUID
-> RFCOMM Protocol.
+> * RFCOMM Protocol.
 >> Initial value: `= UUID.fromString("your UUID KEY")`
 
 > ### REQUEST_CONNECT_DEVICE
 > ###### `static` `private` final int hi.world.hello.myapplication.BluetoothService.REQUEST_CONNECT_DEVICE = 1
-> Intent request code.
-> * request
+> * Intent request code.
+>    - request
 
 > ### REQUEST_ENABLE_BT
 > ###### `static` `private` final int hi.world.hello.myapplication.BluetoothService.REQUEST_ENABLE_BT = 2
-> permission
+> * permission
 
 > ### STATE_CONNECTED
 > ###### `static` final int hi.world.hello.myapplication.BluetoothService.STATE_CONNECTED = 3
-> now connected to a remote
+> * now connected to a remote
 
 > ### STATE_CONNECTING
 > ###### `static` final int hi.world.hello.myapplication.BluetoothService.STATE_CONNECTING = 2
-> now initiating an outgoing
+> * now initiating an outgoing
 
 > ### STATE_LISTEN
 > ###### `static` final int hi.world.hello.myapplication.BluetoothService.STATE_LISTEN = 1
-> now listening for incoming
+> * now listening for incoming
 
 > ### STATE_NONE
 > ###### `static` final int hi.world.hello.myapplication.BluetoothService.STATE_NONE = 0
-> we're doing nothing
+> * we're doing nothing
 
 > ### TAG
 > ###### `static` `private` final String hi.world.hello.myapplication.BluetoothService.TAG = "BluetoothService"
-> for Debugging
+> * for Debugging

@@ -58,7 +58,78 @@ _static final String_ | **TAG** = "DeviceListActivity"
 > destroy BluetoothAdapter
 
 # Member Data Documentation
-EXTRA_DEVICE_ADDRESS
-String hi.world.hello.myapplication.DeviceListActivity.EXTRA_DEVICE_ADDRESS = "device_address"
-static
-Return Intent extra
+> ### EXTRA_DEVICE_ADDRESS
+> ###### `static` String hi.world.hello.myapplication.DeviceListActivity.EXTRA_DEVICE_ADDRESS = "device_address"
+> Return Intent extra
+
+> ### mBtAdapter
+> ###### `private` BluetoothAdapter hi.world.hello.myapplication.DeviceListActivity.mBtAdapter
+> Member fields
+
+> ### mDeviceClickListener
+> ###### `private` AdapterView.OnItemClickListener hi.world.hello.myapplication.DeviceListActivity.mDeviceClickListener
+> The on-click listener for all devices in the ListViews.
+> 1. Cancel discovery because it's costly and we're about to connect
+> 1. Get the device MAC address, which is the last 17 chars in the View
+> 1. Create the result Intent and include the MAC address
+> 1. Set result and finish this Activity
+> > Initial value:
+```
+= new AdapterView.OnItemClickListener() {
+        public void onItemClick(AdapterView<?> av, View v, int arg2, long arg3) {
+            
+            mBtAdapter.cancelDiscovery();
+            
+            String info = ((TextView) v).getText().toString();
+            String address = info.substring(info.length() - 17);
+            
+            Intent intent = new Intent();
+            intent.putExtra(EXTRA_DEVICE_ADDRESS, address);
+            
+            setResult(Activity.RESULT_OK, intent);
+            finish();
+        }
+    }
+```
+
+> ### mNewDevicesArrayAdapter
+> ###### `private` ArrayAdapter<String> hi.world.hello.myapplication.DeviceListActivity.mNewDevicesArrayAdapter
+> Newly discovered devices
+
+> ### mReceiver
+> ###### `private` final BroadcastReceiver hi.world.hello.myapplication.DeviceListActivity.mReceiver
+> The BroadcastReceiver that listens for discovered devices and changes the title when discovery is finished.
+> 1. When discovery finds a device
+> 1. Get the BluetoothDevice object from the Intent
+> 1. If it's already paired, skip it, because it's been listed already
+> 1. When discovery is finished, change the Activity title
+>>Initial value:
+```
+= new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            String action = intent.getAction();
+            
+            if (BluetoothDevice.ACTION_FOUND.equals(action)) {
+                
+                BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+                
+                if (device.getBondState() != BluetoothDevice.BOND_BONDED) {
+                    mNewDevicesArrayAdapter.add(device.getName() + "\n" + device.getAddress());
+                }
+                
+            } else if (BluetoothAdapter.ACTION_DISCOVERY_FINISHED.equals(action)) {
+                setProgressBarIndeterminateVisibility(false);
+                setTitle(R.string.select_device);
+                if (mNewDevicesArrayAdapter.getCount() == 0) {
+                    String noDevices = getResources().getText(R.string.none_found).toString();
+                    mNewDevicesArrayAdapter.add(noDevices);
+                }
+            }
+        }
+    }
+```
+
+> ### TAG
+> ###### `static` `private` final String hi.world.hello.myapplication.DeviceListActivity.TAG = "DeviceListActivity"
+> Tag for Log

@@ -10,4 +10,5 @@ _void_ | `loop()` | if bluetooth is available, keep receiving data from applicat
 
 > ## `SSD1306_bitmap(30, 40, up_map, 16, 8, oled_buf)`
 >> `SSD1306_bitmap` makes you can draw some image in OLED display.
->> this function will draw image named `up_map`. The `up_map` is defined in `ssd1306.cpp` file. The image must be indexed 2-colors formatted c-array. Of course, we already made it.
+>> this function will draw image named `up_map`.
+The `up_map` is defined in `ssd1306.cpp` file. The image must be indexed 2-colors formatted c-array. Of course, we already made it.

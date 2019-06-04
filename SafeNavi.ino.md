@@ -16,3 +16,6 @@ _void_ | `loop()` | if bluetooth is available, keep receiving data from applicat
 >    - _**3rd parameters**_	Name of image.
 >    - _**4th, 5th parameters**_	Size of image 4th parameter is width and 5th parameter is height.
 >    - _**6th parameters**_	Buffer used to draw some image in OLED display.
+
+# DIY
+> ## In this application we already made indexed 2-colors c-array image in `ssd1306.cpp` file. If you want to make more images, visit [here](https://littlevgl.com/image-to-c-array)

@@ -18,6 +18,7 @@ _void_ | `loop()` | if bluetooth is available, keep receiving data from applicat
 >    - _**6th parameters**_	Buffer used to draw some image in OLED display.
 
 # DIY
-> ## In this application we already made indexed 2-colors c-array image in `ssd1306.cpp` file. If you want to make more images, visit [here](https://littlevgl.com/image-to-c-array)
-> ## You can make indexed 2-colors c-array image from some bmp file. then, You can get convected c file.
-> ## Add the result in `ssd1306.cpp` file and give name and make it `PROGMEM`. it makes your program can be light.
+> #### In this application we already made indexed 2-colors c-array image in `ssd1306.cpp` file. If you want to make more images, visit [here](https://littlevgl.com/image-to-c-array)
+> #### You can make indexed 2-colors c-array image from some bmp file. then, You can get convected c file.
+> #### Add the result in `ssd1306.cpp` file and give name and make it `PROGMEM`. it makes your program can be light.
+> #### Finally, you can display your own image in OLED display to use `SSD1306_bitmap` function. The description about this function is given above.

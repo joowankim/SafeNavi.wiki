@@ -12,5 +12,7 @@ _void_ | `loop()` | if bluetooth is available, keep receiving data from applicat
 >> `SSD1306_bitmap` makes you can draw some image in OLED display.
 >> this function will draw image named `up_map` in 30,40 and the size is 16 * 8 using oled_buf.
 > * __Parameters__
-> 
-The `up_map` is defined in `ssd1306.cpp` file. The image must be indexed 2-colors formatted c-array. Of course, we already made it.
+>    - _**1st, 2nd parameters**_	The position of image to be drawn.
+>    - _**3rd parameters**_	Name of image.
+>    - _**4th, 5th parameters**_	Size of image 4th parameter is width and 5th parameter is height.
+>    - _**6th parameters**_	Buffer used to draw some image in OLED display.
